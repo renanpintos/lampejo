@@ -48,6 +48,11 @@ function App() {
       Play Lampejo 06
     </button>
 
+    <button id="play-button7" className="play-button" onClick={() => iniciarLampejo('7')}>
+      <img src={`${import.meta.env.BASE_URL}images/play_branco.jpg`} alt="Play Lampejo 07"/>
+      Play Lampejo 07
+    </button>
+
     </div>
     </>
   )
