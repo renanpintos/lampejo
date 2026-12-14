@@ -1,176 +1,105 @@
-var mouseX = 0, mouseY = 0,
+var mouseX = 0, mouseY = 0;
 
-			windowHalfX = window.innerWidth / 2,
-			windowHalfY = window.innerHeight / 2,
+var windowHalfX = window.innerWidth / 2;
+var windowHalfY = window.innerHeight / 2;
 
-			SEPARATION = 200,
-			AMOUNTX = 10,
-			AMOUNTY = 10,
+var rotationCamera, camera, scene, renderer;
 
-			camera, scene, renderer;
+init();
+animate();
 
-            var rotationCamera;
-			
-			var container, separation = 100, amountX = 50, amountY = 50;
-				
+function init() {
+	camera = new THREE.PerspectiveCamera( 80, window.innerWidth / window.innerHeight, 1, 4000 );
+	camera.position.z = 1000;
 
-			init();
-			animate();
+	scene = new THREE.Scene();
+	scene.add(camera);
 
-			function init() {
+	bolinhas();
 
+	renderer = new THREE.WebGLRenderer({ alpha: true });
+	renderer.setSize( window.innerWidth, window.innerHeight );
+	renderer.setClearColor( 0x000000, 0);
 
-				camera = new THREE.PerspectiveCamera( 80, window.innerWidth / window.innerHeight, 1, 4000 );
-				camera.position.z = 1000;
-				
+	document.body.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
-				scene.add(camera);
-				
-				bolinhas();
+	document.addEventListener( 'mousemove', onDocumentMouseMove, false );
+	document.addEventListener( 'touchstart', onDocumentTouchStart, false );
+	document.addEventListener( 'touchmove', onDocumentTouchMove, false );
+	window.addEventListener( 'resize', onWindowResize, false );
+}
 
-				//renderer = new THREE.CanvasRenderer();
-				renderer = new THREE.WebGLRenderer({ alpha: true });
-				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.setClearColor( 0x000000, 0);
-				
-				document.body.appendChild( renderer.domElement );
-							
-				document.addEventListener( 'mousemove', onDocumentMouseMove, false );
-				document.addEventListener( 'touchstart', onDocumentTouchStart, false );
-				document.addEventListener( 'touchmove', onDocumentTouchMove, false );
+function bolinhas() {
+	var particle;
+	var branco = 0xffffff;
+	var numeroBolinhas = 200;
 
+	var circulo = new THREE.CircleGeometry( 1, 64 );
+	var material = new THREE.MeshBasicMaterial( { color: branco } );
 
-				window.addEventListener( 'resize', onWindowResize, false );
+	var geometry = new THREE.Geometry();
 
-			}
-			
-			function bolinhas() {
-				
-				var particle;
-				var vermelho, branco, preto;
-				vermelho = 0xAA0011;
-				branco = 0xffffff;
-				preto = 0x000000;
-                laranja = 0xFF6633;
-				// particles
+	for ( var i = 0; i < numeroBolinhas; i ++ ) {
+		particle = new THREE.Mesh( circulo, material );
+		particle.position.x = Math.random() * 2 - 1;
+		particle.position.y = Math.random() * 2 - 1;
+		particle.position.z = Math.random() * 2 - 1;
+		particle.position.normalize();
+		particle.position.multiplyScalar( Math.random() * 10 + 450 );
+		particle.scale.x = particle.scale.y = 10;
 
-				var PI2 = Math.PI * 2;
-				//SpriteCanvasMaterial
-				var material = new THREE.LineBasicMaterial( {
+		scene.add( particle );
+		geometry.vertices.push( particle.position );
+	}
 
-					color: branco,
-					program: function ( context ) {
+	var line = new THREE.Line( geometry, new THREE.LineBasicMaterial( { color: branco, opacity: 0.5, transparent: true } ) );
+	scene.add( line );
+}
 
-						context.beginPath();
-						context.arc( 0, 0, 0.5, 0, PI2, true );
-						context.fill();
+function onWindowResize() {
+	windowHalfX = window.innerWidth / 2;
+	windowHalfY = window.innerHeight / 2;
 
-					}
+	camera.aspect = window.innerWidth / window.innerHeight;
+	camera.updateProjectionMatrix();
+	renderer.setSize( window.innerWidth, window.innerHeight );
+}
 
-				} );
+function onDocumentMouseMove(event) {
+	mouseX = event.clientX - windowHalfX;
+	mouseY = event.clientY - windowHalfY;
+}
 
-				var geometry = new THREE.Geometry();
-				
+function onDocumentTouchStart( event ) {
+	if ( event.touches.length > 1 ) {
+		event.preventDefault();
 
-				for ( var i = 0; i < 200; i ++ ) {
+		mouseX = event.touches[ 0 ].pageX - windowHalfX;
+		mouseY = event.touches[ 0 ].pageY - windowHalfY;
+	}
+}
 
-					//particle = new THREE.Sprite( material );
-					particle = new THREE.Mesh(new THREE.CircleGeometry(1, 64), material);
-					particle.position.x = Math.random() * 2 - 1;
-					particle.position.y = Math.random() * 2 - 1;
-					particle.position.z = Math.random() * 2 - 1;
-					particle.position.normalize();
-					particle.position.multiplyScalar( Math.random() * 10 + 450 );
-					particle.scale.x = particle.scale.y = 10;
-					scene.add( particle );
+function onDocumentTouchMove( event ) {
+	if ( event.touches.length == 1 ) {
+		event.preventDefault();
 
-					geometry.vertices.push( particle.position );
+		mouseX = event.touches[ 0 ].pageX - windowHalfX;
+		mouseY = event.touches[ 0 ].pageY - windowHalfY;
+	}
+}
 
-				}
+function animate() {
+	requestAnimationFrame( animate );
+	render();
+	renderer.render( scene, camera );
+}
 
-				// lines
+function render() {
+	rotationCamera = mouseX + mouseY;
 
-				var line = new THREE.Line( geometry, new THREE.LineBasicMaterial( { color: branco, opacity: 0.5 } ) );
-				
-				
-				scene.add( line );
-			}
+	camera.rotateOnAxis((new THREE.Vector3(0, 0, 1)).normalize(), degInRad(rotationCamera*.005));
+}
 
-			function onWindowResize() {
-
-				windowHalfX = window.innerWidth / 2;
-				windowHalfY = window.innerHeight / 2;
-
-				camera.aspect = window.innerWidth / window.innerHeight;
-				camera.updateProjectionMatrix();
-
-				renderer.setSize( window.innerWidth, window.innerHeight );
-
-			}
-
-			//
-
-			function onDocumentMouseMove(event) {
-
-				mouseX = event.clientX - windowHalfX;
-				mouseY = event.clientY - windowHalfY;
-
-			}
-
-			function onDocumentTouchStart( event ) {
-
-				if ( event.touches.length > 1 ) {
-
-					event.preventDefault();
-
-					mouseX = event.touches[ 0 ].pageX - windowHalfX;
-					mouseY = event.touches[ 0 ].pageY - windowHalfY;
-
-				}
-
-			}
-
-			function onDocumentTouchMove( event ) {
-
-				if ( event.touches.length == 1 ) {
-
-					event.preventDefault();
-
-					mouseX = event.touches[ 0 ].pageX - windowHalfX;
-					mouseY = event.touches[ 0 ].pageY - windowHalfY;
-
-				}
-
-			}
-
-			//
-
-			function animate() {
-				requestAnimationFrame( animate );
-
-				render();
-				renderer.render( scene, camera );
-
-			}
-
-			function render() {
-                
-                //camera.position.x += ( mouseX - camera.position.x ) * .001;
-				//camera.position.y += ( - mouseY + 200 - camera.position.y ) * .001;
-                
-                //camera.position.z += (mouseX)*.008;
-                
-                rotationCamera = mouseX + mouseY;
-				
-				camera.rotateOnAxis((new THREE.Vector3(0, 0, 1)).normalize(), degInRad(rotationCamera*.005));
-				
-				
-				//camera.lookAt( scene.position );
-				//renderer.render( scene, camera );
-
-			}
-			
-			function degInRad(deg) {
-				return deg * Math.PI / 180;
-}  
+function degInRad(deg) {
+	return deg * Math.PI / 180;
+}
