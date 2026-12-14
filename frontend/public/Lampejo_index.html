@@ -18,7 +18,7 @@
 
 		<script>
 			const param = new URLSearchParams(window.location.search);
-			const version = param.get('version' || '1'); 
+			const version = param.get('version') || '1'; 
 
 			const mapScripts = {
 				'1': 'js/linhasMao.js',
