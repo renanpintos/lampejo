@@ -1,0 +1,18 @@
+<!DOCTYPE HTML>
+<!-- Um efeito sozinho, com fundo transparente e sem vídeo.
+     Usado dentro de iframes pela sequência (Lampejo_sequencia.html). -->
+<html lang="pt-BR">
+	<head>
+		<title>Lampejo - efeito</title>
+		<meta charset="utf-8">
+		<link rel="stylesheet" href="css/screen2.css"/>
+	</head>
+
+	<body>
+		<script src="js/build/three.js"></script>
+		<script src="js/efeitos.js"></script>
+		<script>
+			carregarEfeito(new URLSearchParams(window.location.search).get('version'));
+		</script>
+	</body>
+</html>

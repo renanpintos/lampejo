@@ -4,37 +4,24 @@
 	<head>
 		<title>Arte e Tecnologia</title>
 		<meta charset="utf-8">
-		<link rel="stylesheet" href="css/screen2.css"/>	
+		<link rel="stylesheet" href="css/screen2.css"/>
+		<link rel="stylesheet" href="css/controles.css"/>
 	</head>
 	
 	<body>	
 		<video autoplay muted playsinline loop class="bg_video"> 
 			<source src="videos/lampejo.II.menor.mp4" type="video/mp4">
-		</video> 		
+		</video>
+
+		<script src="js/videoControles.js"></script>
 				
 		<script src="js/build/three.js"></script>
 		<!-- <script src="js/renderers/Projector.js"></script> -->
 		<!-- <script src="js/renderers/CanvasRenderer.js"></script> -->
 
+		<script src="js/efeitos.js"></script>
 		<script>
-			const param = new URLSearchParams(window.location.search);
-			const version = param.get('version') || '1'; 
-
-			const mapScripts = {
-				'1': 'js/linhasMao.js',
-				'2': 'js/aprisionado.js',
-				'3': 'js/linhasPeito.js',
-				'4': 'js/objetoMao.js',
-				'5': 'js/linhasMouse.js',
-				'6': 'js/objetoLines.js',
-				'7': 'js/objetoCabeca.js',
-			};
-
-			const scriptVersion = mapScripts[version] || mapScripts['1'];
-
-			const scriptElement = document.createElement('script');
-			scriptElement.src = scriptVersion;
-			document.body.appendChild(scriptElement);
+			carregarEfeito(new URLSearchParams(window.location.search).get('version'));
 		</script>
 
 		<!-- Reviewed -->
