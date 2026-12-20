@@ -12,7 +12,9 @@
 	// depois na lista fica por cima.
 	// Exemplo: { efeito: '3', inicio: 12.5, fim: 30 }
 	var SEQUENCIA = [
-		// (a definir)
+		{ efeito: '3', inicio: 28.5, fim: 40.5 }, // 0:28.5 – 0:40.5  linhasPeito
+		{ efeito: '7', inicio: 76, fim: 98 },     // 1:16   – 1:38    objetoCabeca
+		{ efeito: '2', inicio: 100, fim: 120 },   // 1:40   – 2:00    aprisionado
 	];
 
 	// Cria o iframe um pouco antes do início, escondido, para o efeito já
