@@ -1,0 +1,65 @@
+/* Controlador do vídeo de fundo.
+   O screen2.css aplica position: fixed, 100% de tamanho e cursor: none em
+   todos os elementos (*), então aqui tudo é redefinido explicitamente. */
+
+.controles,
+.controles * {
+	position: static;
+	width: auto;
+	height: auto;
+	min-width: 0;
+	min-height: 0;
+	max-width: none;
+	max-height: none;
+	overflow: visible;
+	box-sizing: border-box;
+	cursor: auto;
+}
+
+.controles {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 12px 20px;
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+	color: #ffffff;
+	font-family: monospace;
+	font-size: 15px;
+	opacity: 0;
+	transition: opacity 0.3s;
+}
+
+.controles.visivel {
+	opacity: 1;
+}
+
+.controles button {
+	background: none;
+	border: none;
+	color: #ffffff;
+	font-size: 20px;
+	line-height: 1;
+	padding: 4px 6px;
+	cursor: pointer;
+}
+
+.controles button:hover {
+	color: #c9a6e0;
+}
+
+.controles .tempo {
+	white-space: nowrap;
+}
+
+.controles .progresso {
+	flex: 1;
+	width: auto;
+	accent-color: #9b59b6;
+	cursor: pointer;
+}
