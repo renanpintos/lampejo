@@ -11,10 +11,13 @@
 	// `inicio` até `fim` (sem incluir). Itens podem se sobrepor: o que vem
 	// depois na lista fica por cima.
 	// Exemplo: { efeito: '3', inicio: 12.5, fim: 30 }
+	// Opcionais (segundos): `fadeIn` faz o efeito surgir aos poucos a partir de
+	// `inicio`; `fadeOut` faz ele ir ficando transparente até sumir em `fim`.
 	var SEQUENCIA = [
-		{ efeito: '3', inicio: 28.5, fim: 40.5 }, // 0:28.5 – 0:40.5  linhasPeito
-		{ efeito: '7', inicio: 76, fim: 98 },     // 1:16   – 1:38    objetoCabeca
-		{ efeito: '2', inicio: 100, fim: 120 },   // 1:40   – 2:00    aprisionado
+		{ efeito: '6', inicio: 1,    fim: 28.5, fadeIn: 0.5, fadeOut: 2 }, // 0:01 – 0:28.5  objetoLines (abertura, junto do título; some quando o 3 entra)
+		{ efeito: '3', inicio: 28.5, fim: 40.5, fadeOut: 1   }, // 0:28.5 – 0:40.5  linhasPeito
+		{ efeito: '7', inicio: 76,   fim: 98,   fadeOut: 1.5 }, // 1:16   – 1:38    objetoCabeca
+		{ efeito: '2', inicio: 100,  fim: 120,  fadeOut: 1   }, // 1:40   – 2:00    aprisionado
 	];
 
 	// Cria o iframe um pouco antes do início, escondido, para o efeito já
@@ -40,13 +43,25 @@
 	function criarIframe(i) {
 		var iframe = document.createElement('iframe');
 		iframe.className = 'efeito';
-		iframe.src = 'efeito.html?version=' + encodeURIComponent(SEQUENCIA[i].efeito);
+		// inicio/fim permitem ao efeito sincronizar a própria animação com o vídeo.
+		var item = SEQUENCIA[i];
+		iframe.src = 'efeito.html?version=' + encodeURIComponent(item.efeito) +
+			'&inicio=' + item.inicio + '&fim=' + item.fim;
 		iframe.tabIndex = -1;
 		iframe.setAttribute('aria-hidden', 'true');
 		iframe.style.zIndex = i + 1; // abaixo do controlador (z-index 1000)
 		iframe.addEventListener('load', function () { repassarMouse(iframe); });
 		document.body.appendChild(iframe);
 		return iframe;
+	}
+
+	// Opacidade do efeito no tempo t: sobe de 0 a 1 no fadeIn, fica em 1 e cai
+	// até 0 no fadeOut. Calculada pelo tempo do vídeo, então acompanha pausa e seek.
+	function opacidade(item, t) {
+		var o = 1;
+		if (item.fadeIn) o = Math.min(o, (t - item.inicio) / item.fadeIn);
+		if (item.fadeOut) o = Math.min(o, (item.fim - t) / item.fadeOut);
+		return Math.max(0, Math.min(1, o));
 	}
 
 	function atualizar() {
@@ -64,7 +79,10 @@
 				delete iframes[i];
 			}
 
-			if (iframes[i]) iframes[i].classList.toggle('visivel', visivel);
+			if (iframes[i]) {
+				iframes[i].classList.toggle('visivel', visivel);
+				iframes[i].style.opacity = opacidade(item, t);
+			}
 		}
 
 		requestAnimationFrame(atualizar);
