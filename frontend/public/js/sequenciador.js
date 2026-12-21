@@ -15,7 +15,7 @@
 	// `inicio`; `fadeOut` faz ele ir ficando transparente até sumir em `fim`.
 	var SEQUENCIA = [
 		{ efeito: '6', inicio: 1,    fim: 28.5, fadeIn: 0.5, fadeOut: 2 }, // 0:01 – 0:28.5  objetoLines (abertura, junto do título; some quando o 3 entra)
-		{ efeito: '3', inicio: 28.5, fim: 40.5, fadeOut: 1   }, // 0:28.5 – 0:40.5  linhasPeito
+		{ efeito: '3', inicio: 28.5, fim: 41.5, fadeOut: 1.5   }, // 0:28.5 – 0:41.5  linhasPeito
 		{ efeito: '7', inicio: 76,   fim: 98,   fadeOut: 1.5 }, // 1:16   – 1:38    objetoCabeca
 		{ efeito: '2', inicio: 100,  fim: 120,  fadeOut: 1   }, // 1:40   – 2:00    aprisionado
 	];
@@ -26,6 +26,13 @@
 
 	var video = document.querySelector('.bg_video');
 	if (!video) return;
+
+	// Para testes: `?t=28` começa o vídeo no segundo 28.
+	var tInicial = parseFloat(new URLSearchParams(window.location.search).get('t'));
+	if (isFinite(tInicial)) {
+		if (video.readyState >= 1) video.currentTime = tInicial;
+		else video.addEventListener('loadedmetadata', function () { video.currentTime = tInicial; }, { once: true });
+	}
 
 	var iframes = {}; // índice na SEQUENCIA -> iframe
 	var mouse = null; // última posição do mouse/toque, para repassar aos efeitos
