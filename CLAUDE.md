@@ -24,7 +24,7 @@ O `eslint.config.js` só ignora `dist`, então o `npm run lint` também passa po
 
 ## Estrutura
 
-- `frontend/src/App.jsx`: menu React com botões "Play Lampejo 01..07". Cada botão abre `Lampejo_index.html?version=N`.
+- `frontend/src/App.jsx`: menu React. Tela inicial com o título, o botão Play e um link para a tela de testes (`#efeitos`), que lista os efeitos (`EFEITOS`); cada item abre `Lampejo_index.html?version=N`. O fundo animado das duas telas (constelação do efeito 6 e raios do efeito 3, em canvas 2D) fica em `frontend/src/Fundo.jsx`; cores e fonte (Syne, do Google Fonts) em `src/index.css`.
 - `frontend/public/Lampejo_index.html`: carrega `js/build/three.js` e escolhe o script da cena pelo parâmetro `version`. O mapa versão → script fica em `js/efeitos.js` (`LAMPEJO_EFEITOS`).
 - Botão "Play" da tela inicial → `Lampejo_sequencia.html`: vídeo + controlador (`js/videoControles.js`) + `js/sequenciador.js`, que liga e desliga efeitos conforme `video.currentTime` (lista `SEQUENCIA`). Cada efeito roda num iframe transparente (`efeito.html?version=N`), porque os scripts usam os mesmos globais e não têm como ser desligados. Os iframes têm `pointer-events: none` e o sequenciador repassa mouse/toque para eles como `mousemove`. Cada item aceita `fadeIn`/`fadeOut` (s). O iframe recebe `&inicio=&fim=` na URL: um efeito pode ler o `currentTime` do vídeo da página pai (`window.parent`) para sincronizar a própria animação (ver `objetoLines.js`).
 - `frontend/public/js/*.js`: uma cena por arquivo, em JavaScript puro com `THREE` global (sem módulos nem React). A versão vendorizada do Three.js fica em `js/build/`; as libs auxiliares ficam em `js/libs/` e `js/renderers/`.
@@ -35,7 +35,7 @@ O Three.js vendorizado é a **r69** (2014). As cenas usam essa API antiga (`THRE
 
 `custom_effects/`, `lib_examples/` e `js/teste/` não são referenciados pelo menu nem pelo `Lampejo_index.html`: são material de referência ou legado.
 
-Para adicionar uma cena, crie `frontend/public/js/<cena>.js`, registre-a em `LAMPEJO_EFEITOS` (`js/efeitos.js`), e adicione a versão em `VERSOES` no `App.jsx` (o botão de teste é gerado a partir dela).
+Para adicionar uma cena, crie `frontend/public/js/<cena>.js`, registre-a em `LAMPEJO_EFEITOS` (`js/efeitos.js`), e adicione a versão e um nome em `EFEITOS` no `App.jsx` (o item da tela de testes é gerado a partir dela).
 
 ## Caminhos e base
 

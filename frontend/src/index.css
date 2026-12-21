@@ -1,45 +1,56 @@
+/* Paleta dos efeitos 6 e 3: fundo escuro como a cortina do vídeo, vermelho
+   escuro na base dos raios, cinza claro nas pontas, branco do pano da cabeça. */
+:root {
+  --breu: #0c0306;
+  --vinho: #2a0610;
+  --sangue: #7a0010;
+  --brasa: #d0213d;
+  --nevoa: #bbbbbb;
+  --pano: #efeae4;
+  --linha: rgba(187, 187, 187, 0.16);
+
+  --fonte: 'Syne', system-ui, sans-serif;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 58%, var(--vinho) 0%, transparent 70%),
+    var(--breu);
+  background-attachment: fixed;
+  color: var(--nevoa);
+  font-family: var(--fonte);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+
 a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+  color: inherit;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+:focus-visible {
+  outline: 2px solid var(--brasa);
+  outline-offset: 4px;
 }
 
-button {
-  border-radius: 8px;
-  border: 2px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #3b1239;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #7c1a64;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
